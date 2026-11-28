@@ -49,7 +49,7 @@ The [Celerium.BirdWeather](https://www.powershellgallery.com/packages/Celerium.B
 - :book: BirdWeather's REST API documentation is hosted at [app.birdweather.com/api/v1](https://app.birdweather.com/api/v1)
 - :book: BirdWeather's GraphQL API documentation is hosted at [app.birdweather.com/api/index.html](https://app.birdweather.com/api/index.html)
 
-Celerium.BirdWeather replaces the **Celerium.BirdWeatherREST** & **Celerium.BirdWeatherGraphQL** modules. Both APIs share one base URI, one set of credentials, one configuration file, & one set of environment variables.
+Both APIs share one base URI, one set of credentials, one configuration file, & one set of environment variables.
 
 |API    |Functions                    |Generated from                                                                                                                                                                  |Aliases|
 |-------|-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|
@@ -290,29 +290,6 @@ The module has **34** public GraphQL functions (**33** generated query functions
 |Detections|Query.timeOfDayDetectionCounts          |Get-BirdWeatherGraphQLTimeOfDayDetectionCounts       |                                    |
 |Species   |Query.topBirdnetSpecies                 |Get-BirdWeatherGraphQLTopBirdnetSpecies              |                                    |
 |Species   |Query.topSpecies                        |Get-BirdWeatherGraphQLTopSpecies                     |Invoke-TopSpeciesExample            |
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-## Moving from Celerium.BirdWeatherREST / Celerium.BirdWeatherGraphQL
-
-Celerium.BirdWeather 1.0.0 combines both modules. Uninstall the old modules or make sure that only one of them is imported in a session. **The names of the public functions & their `BWR` / `BWG` aliases did not change**, scripts that use them keep working after the module name in `Import-Module` is changed to `Celerium.BirdWeather`.
-
-|Item                      |Celerium.BirdWeatherREST                    |Celerium.BirdWeatherGraphQL                    |Celerium.BirdWeather                                                              |
-|--------------------------|--------------------------------------------|-----------------------------------------------|----------------------------------------------------------------------------------|
-|Public functions          |`*-BirdWeatherREST*`                        |`*-BirdWeatherGraphQL*`                        |Unchanged                                                                         |
-|Public aliases            |`*-BWR*`                                    |`*-BWG*`                                       |Unchanged                                                                         |
-|Base URI                  |`Add-BirdWeatherRESTBaseURI` (`.../api/v1`) |`Add-BirdWeatherGraphQLBaseURI` (host)         |`Add-BirdWeatherBaseURI` (host), the old names & `Add-BWRBaseURI` / `Add-BWGBaseURI` are aliases|
-|Station token             |`Add-BirdWeatherRESTAPIKey -ApiKey`         |-                                              |`Add-BirdWeatherAPIKey -StationToken` (`-StationTokenSecureString`, `-IsAdminToken`)|
-|GraphQL API key           |-                                           |`Add-BirdWeatherGraphQLAPIKey -ApiKey`         |`Add-BirdWeatherAPIKey -ApiKey` (`-ApiKeySecureString`)                           |
-|Other key & settings functions|`*-BirdWeatherREST(APIKey\|BaseURI\|ModuleSettings)`|`*-BirdWeatherGraphQL(APIKey\|BaseURI\|ModuleSettings)`|`*-BirdWeather(APIKey\|BaseURI\|ModuleSettings)`                     |
-|Configuration folder      |`Celerium.BirdWeatherREST`                  |`Celerium.BirdWeatherGraphQL`                  |`Celerium.BirdWeather` (run `Export-BirdWeatherModuleSettings` again)             |
-|Module variables          |`BirdWeatherRESTModule*`                    |`BirdWeatherGraphQLModule*`                    |`BirdWeatherModule*`                                                              |
-
-- **`-ApiKey` meant something different in each module.** In BirdWeatherREST it was the station token, in BirdWeatherGraphQL it was the GraphQL API key. In this module `-StationToken` is the station token & `-ApiKey` is the GraphQL API key. The old `*-BirdWeatherRESTAPIKey` & `*-BirdWeatherGraphQLAPIKey` function names (and their `*-BWRAPIKey` / `*-BWGAPIKey` aliases) are **not** aliased because of that, update scripts that call them. A value from the pipeline (`'token' | Add-BirdWeatherAPIKey`) is the station token
-- **The base URI is the host.** The REST URI & the GraphQL URI are created from it. A REST url (`.../api/v1`) or a GraphQL url (`.../graphql`) is converted to the host
-- **Environment variables.** The new names are `BIRDWEATHER_BASE_URI`, `BIRDWEATHER_STATION_TOKEN`, `BIRDWEATHER_ADMIN_TOKEN`, & `BIRDWEATHER_API_KEY`. The old names are still read when the new name is not set: `BIRDWEATHERREST_BASE_URI`, `BIRDWEATHERGRAPHQL_BASE_URI`, `BIRDWEATHERREST_API_KEY` (station token), `BIRDWEATHERREST_ADMIN_TOKEN`, & `BIRDWEATHERGRAPHQL_API_KEY`. `BIRDWEATHER_API_KEY` meant the GraphQL key before & still does
-- **Configuration file.** The module reads `~\Celerium.BirdWeather\config.psd1`, the configuration files of the old modules are not read. Run `Add-BirdWeatherAPIKey` & `Export-BirdWeatherModuleSettings` once
-- The module GUID is new & starts with the Celerium `c12` prefix
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
