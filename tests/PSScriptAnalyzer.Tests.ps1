@@ -95,13 +95,30 @@ param (
 
         $ModulePath = Get-TestModulePath -ModuleName $ModuleName -Version $Version -BuildTarget $BuildTarget
 
+        # PSScriptAnalyzer runs its rules in parallel & intermittently throws "Collection was modified; enumeration
+        # operation may not execute." (seen on Windows PowerShell 5.1 against the large built .psm1), so each file is
+        # analyzed on its own & only that specific error is retried
         $AnalyzerParams = @{
-            Path        = $ModulePath
-            Recurse     = $true
             ExcludeRule = 'PSUseSingularNouns', 'PSAvoidUsingConvertToSecureStringWithPlainText', 'PSAvoidUsingPlainTextForPassword', 'PSAvoidUsingUsernameAndPasswordParams'
             Severity    = 'Warning', 'Error'
         }
-        $AnalyzerResults = @(Invoke-ScriptAnalyzer @AnalyzerParams)
+
+        $AnalyzerResults = foreach ($File in Get-ChildItem -Path $ModulePath -Include *.ps1, *.psm1, *.psd1 -Recurse) {
+
+            $MaxAttempts = 5
+            for ($Attempt = 1; $Attempt -le $MaxAttempts; $Attempt++) {
+                try {
+                    Invoke-ScriptAnalyzer -Path $File.FullName @AnalyzerParams -ErrorAction Stop
+                    break
+                }
+                catch {
+                    if ($Attempt -ge $MaxAttempts -or $_.Exception.Message -notmatch 'Collection was modified') { throw }
+                    Start-Sleep -Milliseconds (250 * $Attempt)
+                }
+            }
+
+        }
+        $AnalyzerResults = @($AnalyzerResults)
 
     }
 
