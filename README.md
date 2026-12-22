@@ -312,7 +312,7 @@ Celerium.BirdWeather/
 |New-Command.ps1             |(PowerShell 7+) Runs both generators, then updates the manifest entries & `docs/endpoints.csv`                      |
 |REST\New-RESTPublicFunctions.ps1    |(PowerShell 7+) Generates `Public/REST` from the OpenAPI spec                                                       |
 |GraphQL\New-GraphQLPublicFunctions.ps1|(PowerShell 7+) Generates `Public/GraphQL` from the GraphQL schema, never changes `Public/GraphQL/Custom`         |
-|Invoke-ModuleBuild.ps1              |Builds the module (psd1, psm1, the OpenAPI spec, & the GraphQL schema) into `build/Celerium.BirdWeather/<version>`  |
+|Invoke-ModuleBuild.ps1              |Builds the module into `build/Celerium.BirdWeather/<version>` (the manifest & a single `.psm1`, not committed)      |
 |Get-BirdWeatherRESTSpec.ps1         |(PowerShell 7+) Downloads the latest OpenAPI spec to `docs/BirdWeatherREST-<version>.json`                          |
 |Compare-BirdWeatherRESTSpec.ps1     |Compares the local OpenAPI spec with the online spec (`-UpdateLocal` replaces it, `-FailOnDifference` for CI)       |
 |Get-BirdWeatherGraphQLSpec.ps1      |(PowerShell 7+) Downloads the latest GraphQL schema (introspection) to `docs/BirdWeatherGraphQL.json`              |
