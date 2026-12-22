@@ -20,7 +20,7 @@
     module for deployment
 
     The built module (build\<ModuleName>\<Version>) contains the module manifest, a single
-    .psm1 file with every private & public function, & the OpenAPI spec (REST) & the GraphQL schema (GraphQL) from the docs folder
+    .psm1 file with every private & public function. The API spec is not part of the built module, the module does not read it at runtime
 
 .PARAMETER ModuleName
     The name of the module to build
@@ -114,21 +114,8 @@ try {
     Update-Metadata -Path $ModulePathBuilt -PropertyName FunctionsToExport -Value @($SourceManifest.FunctionsToExport)
     (Get-Content -Path $ModulePathBuilt -Raw) -replace 'NestedModules = @\(\)', '# NestedModules = @()' | Set-Content -Path $ModulePathBuilt
 
-    # The OpenAPI spec of the REST API (newest BirdWeatherREST-<version>.json in the docs folder) & the GraphQL schema are part of the built module
-    $SpecFiles = [System.Collections.Generic.List[object]]::new()
-
-    $RestSpec = Get-ChildItem -Path (Join-Path -Path $RootPath -ChildPath 'docs') -Filter 'BirdWeatherREST-*.json' -File -ErrorAction SilentlyContinue |
-                    Sort-Object -Property @{ Expression = { $Text = $_.BaseName -replace '^BirdWeatherREST-v?', ''; if ($Text -match '^\d+$') { $Text += '.0' }; $Parsed = $null; if ([System.Version]::TryParse($Text, [ref]$Parsed)) { $Parsed } else { [System.Version]'0.0' } } }, LastWriteTime -Descending |
-                        Select-Object -First 1
-    $GraphQLSpec = Get-ChildItem -Path (Join-Path -Path $RootPath -ChildPath 'docs') -Filter 'BirdWeatherGraphQL.json' -File -ErrorAction SilentlyContinue | Select-Object -First 1
-
-    if ($RestSpec) { $SpecFiles.Add($RestSpec) } else { Write-Warning 'No REST OpenAPI spec was found in the docs folder, the built module does not include the spec' }
-    if ($GraphQLSpec) { $SpecFiles.Add($GraphQLSpec) } else { Write-Warning 'No GraphQL schema was found in the docs folder, the built module does not include the schema' }
-
-    foreach ($SpecFile in $SpecFiles) {
-        Copy-Item -Path $SpecFile.FullName -Destination (Split-Path -Path $ModulePathBuilt -Parent) -Force
-        Write-Verbose "Copied the spec [ $($SpecFile.Name) ] to the built module"
-    }
+    # The API spec is not copied into the built module, the module does not read it at runtime
+    # The spec stays in the repository (docs folder) where the build & spec scripts use it
 
 }
 catch {

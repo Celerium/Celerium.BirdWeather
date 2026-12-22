@@ -611,9 +611,9 @@ Describe "Testing that nothing in the repository sends a write request automatic
             $Commands = $Ast.FindAll({ param($Node) $Node -is [System.Management.Automation.Language.CommandAst] -and $Node.GetCommandName() -in ($WebCommands + 'Invoke-BirdWeatherRESTRequest', 'Invoke-BWRRequest', 'Invoke-BirdWeatherGraphQLRequest', 'Invoke-BWGRequest', 'Invoke-BirdWeatherRequest', 'Invoke-BWRequest') }, $true)
             foreach ($Command in $Commands) {
                 $Elements = @($Command.CommandElements)
-                for ($i = 0; $i -lt $Elements.Count; $i++) {
-                    if ($Elements[$i] -is [System.Management.Automation.Language.CommandParameterAst] -and $Elements[$i].ParameterName -eq 'Method') {
-                        $Value = if ($Elements[$i].Argument) { $Elements[$i].Argument.Extent.Text } else { $Elements[$i + 1].Extent.Text }
+                for ($Index = 0; $Index -lt $Elements.Count; $Index++) {
+                    if ($Elements[$Index] -is [System.Management.Automation.Language.CommandParameterAst] -and $Elements[$Index].ParameterName -eq 'Method') {
+                        $Value = if ($Elements[$Index].Argument) { $Elements[$Index].Argument.Extent.Text } else { $Elements[$Index + 1].Extent.Text }
                         if ($Value.Trim('"', "'") -ne 'GET') { "$($Script.Name)=$Value" }
                     }
                 }

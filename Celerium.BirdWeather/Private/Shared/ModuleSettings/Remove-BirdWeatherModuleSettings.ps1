@@ -61,14 +61,20 @@ function Remove-BirdWeatherModuleSettings {
 
         if (Test-Path -Path $BirdWeatherConfigPath) {
 
-            Remove-Item -Path $BirdWeatherConfigPath -Recurse -Force -WhatIf:$WhatIfPreference
+            if ($PSCmdlet.ShouldProcess($BirdWeatherConfigPath, 'Remove the Celerium.BirdWeather configuration folder')) {
 
-            if ($AndVariables) {
-                Remove-BirdWeatherAPIKey
-                Remove-BirdWeatherBaseURI
-            }
+                try {
+                    Remove-Item -Path $BirdWeatherConfigPath -Recurse -Force -ErrorAction Stop
+                }
+                catch {
+                    Write-Error "The Celerium.BirdWeather configuration folder could not be removed from [ $BirdWeatherConfigPath ]: $($_.Exception.Message)"
+                    return
+                }
 
-            if ($WhatIfPreference -eq $false) {
+                if ($AndVariables) {
+                    Remove-BirdWeatherAPIKey
+                    Remove-BirdWeatherBaseURI
+                }
 
                 if (-not (Test-Path -Path $BirdWeatherConfigPath)) {
                     Write-Output "The Celerium.BirdWeather configuration folder has been removed successfully from [ $BirdWeatherConfigPath ]"

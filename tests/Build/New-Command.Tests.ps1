@@ -2,11 +2,11 @@
 .NOTES
     Copyright 1990-2027 Celerium
 
-    NAME: New-PublicFunctions.Tests.ps1
+    NAME: New-Command.Tests.ps1
     Type: PowerShell
 
 .SYNOPSIS
-    Pester tests for the build\New-PublicFunctions.ps1 script
+    Pester tests for the build\New-Command.ps1 script
 
 .DESCRIPTION
     Pester tests that run the generators on a temporary copy of the repository & verify that
@@ -95,7 +95,7 @@ BeforeAll {
     function Invoke-TestGenerator {
         param ([string]$Repository, [switch]$WhatIf)
 
-        $Arguments = @('-NoProfile', '-NonInteractive', '-File', (Join-Path -Path $Repository -ChildPath 'build\New-PublicFunctions.ps1'))
+        $Arguments = @('-NoProfile', '-NonInteractive', '-File', (Join-Path -Path $Repository -ChildPath 'build\New-Command.ps1'))
         if ($WhatIf) { $Arguments += '-WhatIf' }
 
         $Output = & $Pwsh @Arguments 2>&1
@@ -122,7 +122,7 @@ AfterAll {
     if ($Repository -and (Test-Path -Path $Repository)) { Remove-Item -Path $Repository -Recurse -Force -ErrorAction SilentlyContinue }
 }
 
-Describe "Testing the [ New-PublicFunctions ] script with [ $PesterTestName ]" -Tag @('build', 'generator') -Skip:$NoPwsh {
+Describe "Testing the [ New-Command ] script with [ $PesterTestName ]" -Tag @('build', 'generator') -Skip:$NoPwsh {
 
     Context "Running the generators" {
 
@@ -154,24 +154,24 @@ Describe "Testing the [ New-PublicFunctions ] script with [ $PesterTestName ]" -
         }
 
         It "Generates the functions of both APIs in their own folder" {
-            @(Get-ChildItem -Path (Join-Path -Path $Repository -ChildPath "$ModuleName\Public\REST") -Recurse -Filter '*.ps1').Count | Should -BeGreaterThan 0
-            @(Get-ChildItem -Path (Join-Path -Path $Repository -ChildPath "$ModuleName\Public\GraphQL") -Recurse -Filter '*.ps1').Count | Should -BeGreaterThan 0
+            @(Get-ChildItem -Path (Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath 'Public' | Join-Path -ChildPath 'REST') -Recurse -Filter '*.ps1').Count | Should -BeGreaterThan 0
+            @(Get-ChildItem -Path (Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath 'Public' | Join-Path -ChildPath 'GraphQL') -Recurse -Filter '*.ps1').Count | Should -BeGreaterThan 0
 
-            foreach ($File in Get-ChildItem -Path (Join-Path -Path $Repository -ChildPath "$ModuleName\Public\REST") -Recurse -Filter '*.ps1') { $File.Name | Should -BeLike '*-BirdWeatherREST*' }
-            foreach ($File in Get-ChildItem -Path (Join-Path -Path $Repository -ChildPath "$ModuleName\Public\GraphQL") -Recurse -Filter '*.ps1') { $File.Name | Should -BeLike '*-BirdWeatherGraphQL*' }
+            foreach ($File in Get-ChildItem -Path (Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath 'Public' | Join-Path -ChildPath 'REST') -Recurse -Filter '*.ps1') { $File.Name | Should -BeLike '*-BirdWeatherREST*' }
+            foreach ($File in Get-ChildItem -Path (Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath 'Public' | Join-Path -ChildPath 'GraphQL') -Recurse -Filter '*.ps1') { $File.Name | Should -BeLike '*-BirdWeatherGraphQL*' }
         }
 
         It "Uses the new site paths in the help links" {
-            $Rest    = Get-Content -Path (Join-Path -Path $Repository -ChildPath "$ModuleName\Public\REST\Stations\Get-BirdWeatherRESTStationStats.ps1") -Raw
-            $GraphQL = Get-Content -Path (Join-Path -Path $Repository -ChildPath "$ModuleName\Public\GraphQL\Stations\Get-BirdWeatherGraphQLStation.ps1") -Raw
+            $Rest    = Get-Content -Path (Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath 'Public' | Join-Path -ChildPath 'REST' | Join-Path -ChildPath 'Stations' | Join-Path -ChildPath 'Get-BirdWeatherRESTStationStats.ps1') -Raw
+            $GraphQL = Get-Content -Path (Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath 'Public' | Join-Path -ChildPath 'GraphQL' | Join-Path -ChildPath 'Stations' | Join-Path -ChildPath 'Get-BirdWeatherGraphQLStation.ps1') -Raw
 
             $Rest    | Should -BeLike '*https://celerium.github.io/Celerium.BirdWeather/site/REST/Stations/Get-BirdWeatherRESTStationStats.html*'
             $GraphQL | Should -BeLike '*https://celerium.github.io/Celerium.BirdWeather/site/GraphQL/Stations/Get-BirdWeatherGraphQLStation.html*'
         }
 
         It "Calls the dispatcher with the API of the folder" {
-            foreach ($File in Get-ChildItem -Path (Join-Path -Path $Repository -ChildPath "$ModuleName\Public\REST") -Recurse -Filter '*.ps1') { (Get-Content -Path $File.FullName -Raw) | Should -BeLike '*Invoke-BirdWeatherRequest -Api REST @InvokeParams*' }
-            foreach ($File in Get-ChildItem -Path (Join-Path -Path $Repository -ChildPath "$ModuleName\Public\GraphQL") -Recurse -Filter '*.ps1' | Where-Object { $_.Directory.Name -ne 'Custom' }) { (Get-Content -Path $File.FullName -Raw) | Should -BeLike '*Invoke-BirdWeatherRequest -Api GraphQL @InvokeParams*' }
+            foreach ($File in Get-ChildItem -Path (Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath 'Public' | Join-Path -ChildPath 'REST') -Recurse -Filter '*.ps1') { (Get-Content -Path $File.FullName -Raw) | Should -BeLike '*Invoke-BirdWeatherRequest -Api REST @InvokeParams*' }
+            foreach ($File in Get-ChildItem -Path (Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath 'Public' | Join-Path -ChildPath 'GraphQL') -Recurse -Filter '*.ps1' | Where-Object { $_.Directory.Name -ne 'Custom' }) { (Get-Content -Path $File.FullName -Raw) | Should -BeLike '*Invoke-BirdWeatherRequest -Api GraphQL @InvokeParams*' }
         }
 
     }
@@ -179,8 +179,8 @@ Describe "Testing the [ New-PublicFunctions ] script with [ $PesterTestName ]" -
     Context "Manifest & endpoints.csv" {
 
         It "Lists every script of the module in the manifest in a fixed order" {
-            $Manifest   = Import-PowerShellDataFile -Path (Join-Path -Path $Repository -ChildPath "$ModuleName\$ModuleName.psd1")
-            $Files      = @(Get-ChildItem -Path (Join-Path -Path $Repository -ChildPath "$ModuleName\Private"), (Join-Path -Path $Repository -ChildPath "$ModuleName\Public") -Recurse -Filter '*.ps1')
+            $Manifest   = Import-PowerShellDataFile -Path (Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath "$ModuleName.psd1")
+            $Files      = @(Get-ChildItem -Path (Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath 'Private'), (Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath 'Public') -Recurse -Filter '*.ps1')
 
             $Manifest.NestedModules.Count | Should -Be $Files.Count
             $Manifest.NestedModules | Should -Contain 'Private/Shared/ApiCalls/Invoke-BirdWeatherRequest.ps1'
@@ -195,7 +195,7 @@ Describe "Testing the [ New-PublicFunctions ] script with [ $PesterTestName ]" -
         }
 
         It "Exports the functions & aliases of both APIs" {
-            $Manifest = Import-PowerShellDataFile -Path (Join-Path -Path $Repository -ChildPath "$ModuleName\$ModuleName.psd1")
+            $Manifest = Import-PowerShellDataFile -Path (Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath "$ModuleName.psd1")
 
             $Manifest.FunctionsToExport | Should -Contain 'Get-BirdWeatherRESTStationStats'
             $Manifest.FunctionsToExport | Should -Contain 'Get-BirdWeatherGraphQLStation'
@@ -220,9 +220,9 @@ Describe "Testing the [ New-PublicFunctions ] script with [ $PesterTestName ]" -
     Context "Files that are no longer generated" {
 
         BeforeAll {
-            $StaleRest      = Join-Path -Path $Repository -ChildPath "$ModuleName\Public\REST\Stations\Get-BirdWeatherRESTRemovedEndpoint.ps1"
-            $StaleGraphQL   = Join-Path -Path $Repository -ChildPath "$ModuleName\Public\GraphQL\Counts\Get-BirdWeatherGraphQLRemovedQuery.ps1"
-            $CustomFile     = Join-Path -Path $Repository -ChildPath "$ModuleName\Public\GraphQL\Custom\Get-BirdWeatherGraphQLMyQuery.ps1"
+            $StaleRest      = Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath 'Public' | Join-Path -ChildPath 'REST' | Join-Path -ChildPath 'Stations' | Join-Path -ChildPath 'Get-BirdWeatherRESTRemovedEndpoint.ps1'
+            $StaleGraphQL   = Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath 'Public' | Join-Path -ChildPath 'GraphQL' | Join-Path -ChildPath 'Counts' | Join-Path -ChildPath 'Get-BirdWeatherGraphQLRemovedQuery.ps1'
+            $CustomFile     = Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath 'Public' | Join-Path -ChildPath 'GraphQL' | Join-Path -ChildPath 'Custom' | Join-Path -ChildPath 'Get-BirdWeatherGraphQLMyQuery.ps1'
             $CustomText     = "function Get-BirdWeatherGraphQLMyQuery {`n    [CmdletBinding()]`n    [Alias('Get-BWGMyQuery')]`n    param ()`n    'custom'`n}`n"
 
             [System.IO.File]::WriteAllText($StaleRest, "function Get-BirdWeatherRESTRemovedEndpoint {`n    'old'`n}`n")
@@ -248,7 +248,7 @@ Describe "Testing the [ New-PublicFunctions ] script with [ $PesterTestName ]" -
         }
 
         It "Does not list an archived file in the manifest" {
-            $Manifest = Import-PowerShellDataFile -Path (Join-Path -Path $Repository -ChildPath "$ModuleName\$ModuleName.psd1")
+            $Manifest = Import-PowerShellDataFile -Path (Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath "$ModuleName.psd1")
             ($Manifest.NestedModules -join '|') | Should -Not -BeLike '*RemovedEndpoint*'
             ($Manifest.NestedModules -join '|') | Should -Not -BeLike '*RemovedQuery*'
         }
@@ -257,7 +257,7 @@ Describe "Testing the [ New-PublicFunctions ] script with [ $PesterTestName ]" -
             $CustomFile | Should -Exist
             (Get-Content -Path $CustomFile -Raw) | Should -Be $CustomText
 
-            $Manifest = Import-PowerShellDataFile -Path (Join-Path -Path $Repository -ChildPath "$ModuleName\$ModuleName.psd1")
+            $Manifest = Import-PowerShellDataFile -Path (Join-Path -Path $Repository -ChildPath $ModuleName | Join-Path -ChildPath "$ModuleName.psd1")
             $Manifest.NestedModules | Should -Contain 'Public/GraphQL/Custom/Get-BirdWeatherGraphQLMyQuery.ps1'
             $Manifest.FunctionsToExport | Should -Contain 'Get-BirdWeatherGraphQLMyQuery'
             $Manifest.AliasesToExport | Should -Contain 'Get-BWGMyQuery'
@@ -286,7 +286,7 @@ Describe "Testing the [ New-PublicFunctions ] script with [ $PesterTestName ]" -
         It "Does not change any file" {
             $Repository2 = New-TestRepository
             try {
-                $StaleFile = Join-Path -Path $Repository2 -ChildPath "$ModuleName\Public\REST\Stations\Get-BirdWeatherRESTWhatIfFile.ps1"
+                $StaleFile = Join-Path -Path $Repository2 -ChildPath $ModuleName | Join-Path -ChildPath 'Public' | Join-Path -ChildPath 'REST' | Join-Path -ChildPath 'Stations' | Join-Path -ChildPath 'Get-BirdWeatherRESTWhatIfFile.ps1'
                 [System.IO.File]::WriteAllText($StaleFile, "function Get-BirdWeatherRESTWhatIfFile {`n}`n")
 
                 $Before = Get-TestFileHash -Repository $Repository2

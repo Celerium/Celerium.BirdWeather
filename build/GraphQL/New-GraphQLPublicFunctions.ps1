@@ -2,7 +2,7 @@
 .NOTES
     Copyright 1990-2027 Celerium
 
-    NAME: New-PublicFunctions.ps1
+    NAME: New-Command.ps1
     Type: PowerShell
 
         AUTHOR:  David Schulte
@@ -20,7 +20,7 @@
     (docs\BirdWeatherGraphQL.json) and generates a public function for every operation in the schema
     into the Public\GraphQL folder of the module
 
-    The script is run by build\New-PublicFunctions.ps1 which also updates the module manifest & docs\endpoints.csv
+    The script is run by build\New-Command.ps1 which also updates the module manifest & docs\endpoints.csv
 
     - Query fields are generated as Get- functions
     - Mutation fields are generated as New-, Set-, & Remove- functions based on the name of the
@@ -974,7 +974,7 @@ function Get-ScriptFunction {
     }
 }
 
-# The rows of the endpoints.csv file, the manifest & the file are written by build\New-PublicFunctions.ps1
+# The rows of the endpoints.csv file, the manifest & the file are written by build\New-Command.ps1
 $CsvRows = [System.Collections.Generic.List[object]]::new()
 
 # Functions that are written by hand

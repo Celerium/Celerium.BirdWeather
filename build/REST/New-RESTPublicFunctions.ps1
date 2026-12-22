@@ -2,7 +2,7 @@
 .NOTES
     Copyright 1990-2027 Celerium
 
-    NAME: New-PublicFunctions.ps1
+    NAME: New-Command.ps1
     Type: PowerShell
 
         AUTHOR:  David Schulte
@@ -19,7 +19,7 @@
     The New-RESTPublicFunctions.ps1 script reads the BirdWeather OpenAPI (3.x) json file (docs\BirdWeatherREST-<version>.json)
     and generates a public function for every endpoint in the spec into the Public\REST folder of the module
 
-    The script is run by build\New-PublicFunctions.ps1 which also updates the module manifest & docs\endpoints.csv
+    The script is run by build\New-Command.ps1 which also updates the module manifest & docs\endpoints.csv
 
     - GET endpoints are generated as Get- functions
     - POST endpoints are generated as New- functions
@@ -288,7 +288,7 @@ function Get-SampleValue {
     return "'Example'"
 }
 
-function Sort-Ordinal {
+function Get-OrdinalSortedItem {
     # Culture independent sorting so that Windows, Linux, & macOS generate identical files
     param (
         [object[]]$Items,
@@ -490,7 +490,7 @@ function Get-ParameterModel {
     if ($Duplicate) { throw "The parameter [ $($Duplicate.Name -join ', ') ] is used more than once by [ $Path ]" }
 
     $PathParameters = @($Path_)
-    $Query          = @(Sort-Ordinal -Items @($Query) -Key { $_.Name.ToLowerInvariant() })
+    $Query          = @(Get-OrdinalSortedItem -Items @($Query) -Key { $_.Name.ToLowerInvariant() })
     $Body           = @($Body | Where-Object { $_ })
 
     # The first paging parameter decides how AllResults pages through the results
@@ -586,7 +586,7 @@ Write-Verbose " - (1/5) - $(Get-Date -Format MM-dd-HH:mm) - Reading OpenAPI spec
 $Spec = Get-Content -Path $JsonSpec -Raw | ConvertFrom-Json -AsHashtable -Depth 100
 
 # Private functions, they can not be reused as public function names
-$PrivateFiles       = @(Sort-Ordinal -Items @(Get-ChildItem -Path $PrivatePath -Filter '*.ps1' -Recurse) -Key { $_.FullName -replace '\\', '/' })
+$PrivateFiles       = @(Get-OrdinalSortedItem -Items @(Get-ChildItem -Path $PrivatePath -Filter '*.ps1' -Recurse) -Key { $_.FullName -replace '\\', '/' })
 $PrivateFunctions   = foreach ($File in $PrivateFiles) {
     $Ast = [System.Management.Automation.Language.Parser]::ParseFile($File.FullName, [ref]$null, [ref]$null)
     $Defined = $Ast.EndBlock.Statements | Where-Object { $_ -is [System.Management.Automation.Language.FunctionDefinitionAst] }
@@ -595,7 +595,7 @@ $PrivateFunctions   = foreach ($File in $PrivateFiles) {
 
 $Endpoints = [System.Collections.Generic.List[object]]::new()
 
-foreach ($Path in (Sort-Ordinal -Items @($Spec.paths.Keys))) {
+foreach ($Path in (Get-OrdinalSortedItem -Items @($Spec.paths.Keys))) {
     foreach ($Method in 'get','post','put','patch','delete') {
 
         $Operation = $Spec.paths[$Path][$Method]
@@ -731,7 +731,7 @@ foreach ($Endpoint in $Endpoints) {
 
 }
 
-$Units = @(Sort-Ordinal -Items @($Units) -Key { "$($_.Category)|$($_.Function)" })
+$Units = @(Get-OrdinalSortedItem -Items @($Units) -Key { "$($_.Category)|$($_.Function)" })
 
 #EndRegion  [ Combine Endpoints ]
 
@@ -1080,10 +1080,10 @@ Get-ChildItem -Path $PublicPath -Recurse -Directory -ErrorAction SilentlyContinu
 
 Write-Verbose " - (5/5) - $(Get-Date -Format MM-dd-HH:mm) - Creating the endpoints.csv rows"
 
-# The rows of the endpoints.csv file, the manifest & the file are written by build\New-PublicFunctions.ps1
+# The rows of the endpoints.csv file, the manifest & the file are written by build\New-Command.ps1
 $CsvRows = [System.Collections.Generic.List[object]]::new()
 
-foreach ($Endpoint in (Sort-Ordinal -Items @($Endpoints) -Key { "$($_.Path)|$(@('GET','POST','PUT','PATCH','DELETE').IndexOf($_.Method))" })) {
+foreach ($Endpoint in (Get-OrdinalSortedItem -Items @($Endpoints) -Key { "$($_.Path)|$(@('GET','POST','PUT','PATCH','DELETE').IndexOf($_.Method))" })) {
 
     $Notes = [System.Collections.Generic.List[string]]::new()
 

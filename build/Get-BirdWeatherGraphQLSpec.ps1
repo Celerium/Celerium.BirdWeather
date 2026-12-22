@@ -26,7 +26,7 @@
     & is different, the existing file is copied to build\Archive\<date> first. When the existing file
     is identical nothing is changed
 
-    After a download run New-PublicFunctions.ps1 to regenerate the functions
+    After a download run New-Command.ps1 to regenerate the functions
 
     PowerShell 7+ is required so that the saved JSON file is identical on Windows, Linux, & macOS
 

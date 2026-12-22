@@ -341,7 +341,7 @@ Celerium.BirdWeather/
 |Script                              |Description                                                                                                         |
 |------------------------------------|--------------------------------------------------------------------------------------------------------------------|
 |Install-Prerequisites.ps1           |Installs (the latest stable) ModuleBuilder, Pester, Microsoft.PowerShell.PlatyPS, & PSScriptAnalyzer                |
-|New-PublicFunctions.ps1             |(PowerShell 7+) Runs both generators, then updates the manifest entries & `docs/endpoints.csv`                      |
+|New-Command.ps1             |(PowerShell 7+) Runs both generators, then updates the manifest entries & `docs/endpoints.csv`                      |
 |REST\New-RESTPublicFunctions.ps1    |(PowerShell 7+) Generates `Public/REST` from the OpenAPI spec                                                       |
 |GraphQL\New-GraphQLPublicFunctions.ps1|(PowerShell 7+) Generates `Public/GraphQL` from the GraphQL schema, never changes `Public/GraphQL/Custom`         |
 |Invoke-ModuleBuild.ps1              |Builds the module (psd1, psm1, the OpenAPI spec, & the GraphQL schema) into `build/Celerium.BirdWeather/<version>`  |
@@ -368,7 +368,7 @@ To support a newer version of an API, compare the local spec with the online spe
 ./build/Get-BirdWeatherRESTSpec.ps1
 ./build/Compare-BirdWeatherGraphQLSpec.ps1
 ./build/Get-BirdWeatherGraphQLSpec.ps1
-./build/New-PublicFunctions.ps1
+./build/New-Command.ps1
 ```
 
 **Live tests** make real, read-only requests to your station (REST GET requests & GraphQL queries, at most 24 requests, spaced 500 ms apart). They are excluded unless the following environment variables are set and the `Live` tag is included. The REST tests are skipped without the station token, the GraphQL tests only need the station ID:

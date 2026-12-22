@@ -31,7 +31,7 @@
 
     Nothing is changed unless -UpdateLocal is used. With -UpdateLocal the local schema is replaced by
     the online schema with Get-BirdWeatherGraphQLSpec.ps1 & the old local schema is first copied to
-    build\Archive\<date> so nothing is lost. After an update run New-PublicFunctions.ps1 to regenerate
+    build\Archive\<date> so nothing is lost. After an update run New-Command.ps1 to regenerate
     the functions
 
     The comparison works on Windows PowerShell 5.1, PowerShell 7+, Linux, & macOS. -UpdateLocal
@@ -344,7 +344,7 @@ if ($UpdateLocal -and -not $Result.Identical) {
         $Result.Updated     = $Saved.Status -ne 'Unchanged'
         $Result.ArchivePath = $Saved.ArchivePath
 
-        Write-Verbose "The local schema was replaced. Run New-PublicFunctions.ps1 to regenerate the functions"
+        Write-Verbose "The local schema was replaced. Run New-Command.ps1 to regenerate the functions"
 
     }
 

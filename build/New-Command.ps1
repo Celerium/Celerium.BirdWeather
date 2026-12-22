@@ -2,7 +2,7 @@
 .NOTES
     Copyright 1990-2027 Celerium
 
-    NAME: New-PublicFunctions.ps1
+    NAME: New-Command.ps1
     Type: PowerShell
 
         AUTHOR:  David Schulte
@@ -15,7 +15,7 @@
     Generates the public functions of the REST & the GraphQL API & keeps the module files in sync
 
 .DESCRIPTION
-    The New-PublicFunctions.ps1 script runs the generators of both APIs
+    The New-Command.ps1 script runs the generators of both APIs
 
         - build\REST\New-RESTPublicFunctions.ps1       (OpenAPI spec    -> Public\REST)
         - build\GraphQL\New-GraphQLPublicFunctions.ps1 (GraphQL schema  -> Public\GraphQL)
@@ -39,12 +39,12 @@
     Base uri of the GitHub pages site which is used for the help .LINK values
 
 .EXAMPLE
-    .\New-PublicFunctions.ps1
+    .\New-Command.ps1
 
     Regenerates every public function, the module manifest entries, & the endpoints.csv file
 
 .EXAMPLE
-    .\New-PublicFunctions.ps1 -WhatIf
+    .\New-Command.ps1 -WhatIf
 
     Shows what would be generated without writing any files
 
