@@ -27,6 +27,7 @@ function Update-HelpContent {
     legacy platyPS module) which works on Windows, Linux, & macOS
 
         - docs\<ModuleName>.md                          - Module page
+        - docs\Contributing.md                  - Contributing page, a copy of .github\CONTRIBUTING.md
         - docs\site\<Api>\<Category>\<Function>.md      - One page per function (Api is REST or GraphQL)
         - docs\site\<Api>\index.md                      - Api page, the parent of the category pages
         - docs\site\<Api>\<Category>\index.md           - Category page with the implemented endpoint counts, the title
@@ -313,6 +314,27 @@ nav_order: 1
 
 "@
         Write-DocFile -Path (Join-Path -Path $HelpDocsPath -ChildPath 'index.md') -Content ($HomeFrontMatter + [System.IO.File]::ReadAllText($ReadmePath))
+
+    }
+
+    #Sync the GitHub pages contributing page with the contributing guide
+    $ContributingPath = Join-Path -Path (Join-Path -Path $RootPath -ChildPath '.github') -ChildPath 'CONTRIBUTING.md'
+    if (Test-Path -Path $ContributingPath -PathType Leaf) {
+
+        $ContributingFrontMatter = @"
+---
+title: Contributing
+parent: Home
+nav_order: 3
+---
+
+[Source Contributing Guide](https://github.com/Celerium/$ModuleName/blob/main/.github/CONTRIBUTING.md)
+
+---
+
+
+"@
+        Write-DocFile -Path (Join-Path -Path $HelpDocsPath -ChildPath 'Contributing.md') -Content ($ContributingFrontMatter + [System.IO.File]::ReadAllText($ContributingPath))
 
     }
 
