@@ -21,6 +21,7 @@ Converts uri filter parameters into a query string
 
 ```
 ConvertTo-BirdWeatherRESTQueryString [[-UriFilter] <hashtable>] [[-MultiValueParameter] <string[]>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -23,7 +23,7 @@ Get the counts of a station
 ```
 Get-BirdWeatherGraphQLStationCounts [-StationId] <string> [-PeriodCount <int>]
  [-PeriodUnit <string>] [-PeriodFrom <datetime>] [-PeriodTo <datetime>] [-PeriodTimezone <string>]
- [-Property <string[]>] [-Raw]
+ [-Property <string[]>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

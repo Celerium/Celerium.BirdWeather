@@ -23,7 +23,7 @@ Get the top species of a station
 ```
 Get-BirdWeatherGraphQLStationTopSpecies [-StationId] <string> [-Limit <int>] [-Offset <int>]
  [-PeriodCount <int>] [-PeriodUnit <string>] [-PeriodFrom <datetime>] [-PeriodTo <datetime>]
- [-PeriodTimezone <string>] [-SpeciesId <string>] [-Property <string[]>] [-Raw]
+ [-PeriodTimezone <string>] [-SpeciesId <string>] [-Property <string[]>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

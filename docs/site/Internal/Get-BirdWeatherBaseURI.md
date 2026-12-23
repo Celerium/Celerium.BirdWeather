@@ -20,7 +20,7 @@ Shows the BirdWeather base URI
 ### Index (Default)
 
 ```
-Get-BirdWeatherBaseURI [[-Api] <string>]
+Get-BirdWeatherBaseURI [[-Api] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

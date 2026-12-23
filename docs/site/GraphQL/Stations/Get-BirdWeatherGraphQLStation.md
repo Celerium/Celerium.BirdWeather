@@ -22,6 +22,7 @@ Get the station
 
 ```
 Get-BirdWeatherGraphQLStation [-StationId] <string> [-Property <string[]>] [-Raw]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

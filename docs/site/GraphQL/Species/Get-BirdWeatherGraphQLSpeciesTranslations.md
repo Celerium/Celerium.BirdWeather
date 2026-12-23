@@ -22,7 +22,7 @@ Get the translations of a species
 
 ```
 Get-BirdWeatherGraphQLSpeciesTranslations [-SpeciesId] <string> [-Locale <string>]
- [-Property <string[]>] [-Raw]
+ [-Property <string[]>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

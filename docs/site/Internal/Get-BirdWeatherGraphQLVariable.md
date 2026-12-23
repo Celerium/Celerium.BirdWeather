@@ -21,6 +21,7 @@ Gets the GraphQL variables from the parameters of a public function
 
 ```
 Get-BirdWeatherGraphQLVariable [-BoundParameter] <hashtable> [-Map] <hashtable[]>
+ [<CommonParameters>]
 ```
 
 ## ALIASES

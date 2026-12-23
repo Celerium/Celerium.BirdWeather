@@ -21,7 +21,7 @@ Builds a GraphQL document from a field path
 
 ```
 ConvertTo-BirdWeatherGraphQLQuery [-Path] <string[]> [[-Variable] <Object[]>] [-Selection] <string>
- [[-OperationType] <string>] [[-OperationName] <string>] [-Connection]
+ [[-OperationType] <string>] [[-OperationName] <string>] [-Connection] [<CommonParameters>]
 ```
 
 ## ALIASES

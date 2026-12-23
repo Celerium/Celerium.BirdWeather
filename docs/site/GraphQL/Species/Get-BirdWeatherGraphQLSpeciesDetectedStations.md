@@ -23,7 +23,7 @@ Stations with a valid detection of this species, most recently active first. Cap
 ```
 Get-BirdWeatherGraphQLSpeciesDetectedStations [-SpeciesId] <string> [-SinceCount <int>]
  [-SinceUnit <string>] [-SinceFrom <datetime>] [-SinceTo <datetime>] [-SinceTimezone <string>]
- [-Limit <int>] [-Property <string[]>] [-Raw]
+ [-Limit <int>] [-Property <string[]>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -20,7 +20,7 @@ Gets the BirdWeather station token or API key
 ### Index (Default)
 
 ```
-Get-BirdWeatherAPIKey [-StationToken] [-AsPlainText] [-Type]
+Get-BirdWeatherAPIKey [-StationToken] [-AsPlainText] [-Type] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -24,7 +24,7 @@ Post Detection
 New-BirdWeatherRESTStationDetections [[-Token] <string>] [-Timestamp] <datetime>
  [-CommonName] <string> [-ScientificName] <string> [[-Lat] <double>] [[-Lon] <double>]
  [[-Confidence] <double>] [[-SoundscapeId] <long>] [[-SoundscapeStartTime] <double>]
- [[-SoundscapeEndTime] <double>] [-Raw] [-WhatIf] [-Confirm]
+ [[-SoundscapeEndTime] <double>] [-Raw] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

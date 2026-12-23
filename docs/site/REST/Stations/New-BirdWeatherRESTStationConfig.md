@@ -23,7 +23,7 @@ Update Station Config
 ```
 New-BirdWeatherRESTStationConfig [[-Token] <string>] [[-Name] <string>] [[-LocationPrivacy] <bool>]
  [[-MinConfidence] <double>] [[-MinProbability] <double>] [[-MinScore] <double>]
- [[-MinHumanConfidence] <double>] [-Raw] [-WhatIf] [-Confirm]
+ [[-MinHumanConfidence] <double>] [-Raw] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

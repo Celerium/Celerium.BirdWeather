@@ -21,7 +21,7 @@ Exports the BirdWeather BaseURI, station token, API key, & JSON configuration in
 
 ```
 Export-BirdWeatherModuleSettings [[-BirdWeatherConfigPath] <string>]
- [[-BirdWeatherConfigFile] <string>]
+ [[-BirdWeatherConfigFile] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

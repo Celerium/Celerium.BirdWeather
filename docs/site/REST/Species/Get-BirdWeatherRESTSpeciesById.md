@@ -21,7 +21,7 @@ Lookup Species Info
 ### __AllParameterSets
 
 ```
-Get-BirdWeatherRESTSpeciesById [-Id] <long> [-Raw]
+Get-BirdWeatherRESTSpeciesById [-Id] <long> [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

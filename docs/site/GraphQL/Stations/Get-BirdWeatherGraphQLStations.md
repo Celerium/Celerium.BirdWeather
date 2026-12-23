@@ -26,7 +26,7 @@ Get-BirdWeatherGraphQLStations [[-After] <string>] [[-Before] <string>] [[-First
  [[-PeriodFrom] <datetime>] [[-PeriodTo] <datetime>] [[-PeriodTimezone] <string>]
  [[-NorthEastLat] <double>] [[-NorthEastLon] <double>] [[-SouthWestLat] <double>]
  [[-SouthWestLon] <double>] [[-Bats] <bool>] [[-Property] <string[]>] [[-MaxResults] <int>]
- [-AllResults] [-Raw]
+ [-AllResults] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

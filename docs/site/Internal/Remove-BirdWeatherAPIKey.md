@@ -20,7 +20,7 @@ Removes the station token & API key from the global variables
 ### Destroy (Default)
 
 ```
-Remove-BirdWeatherAPIKey [-StationToken] [-ApiKey] [-WhatIf] [-Confirm]
+Remove-BirdWeatherAPIKey [-StationToken] [-ApiKey] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

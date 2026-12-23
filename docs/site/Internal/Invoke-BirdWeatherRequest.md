@@ -23,7 +23,7 @@ Makes an API request to BirdWeather
 Invoke-BirdWeatherRequest -Api <string> [-Method <string>] [-ResourceURI <string>]
  [-UriFilter <hashtable>] [-MultiValueParameter <string[]>] [-Headers <hashtable>] [-Data <Object>]
  [-InFile <string>] [-ContentType <string>] [-Token <string>] [-Pagination <string>]
- [-ResultProperty <string>] [-AllResults] [-Raw]
+ [-ResultProperty <string>] [-AllResults] [-Raw] [<CommonParameters>]
 ```
 
 ### GraphQL
@@ -32,6 +32,7 @@ Invoke-BirdWeatherRequest -Api <string> [-Method <string>] [-ResourceURI <string
 Invoke-BirdWeatherRequest -Api <string> [-Path <string[]>] [-Variable <Object[]>]
  [-Selection <string>] [-Connection] [-OperationType <string>] [-OperationName <string>]
  [-Query <string>] [-QueryVariable <hashtable>] [-MaxResults <int>] [-AllResults] [-Raw]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

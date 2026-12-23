@@ -20,7 +20,7 @@ Sets the base URI for the BirdWeather API connections
 ### CustomUri (Default)
 
 ```
-Add-BirdWeatherBaseURI [[-BaseURI] <string>]
+Add-BirdWeatherBaseURI [[-BaseURI] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

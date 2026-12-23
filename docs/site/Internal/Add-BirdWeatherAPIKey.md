@@ -21,7 +21,7 @@ Sets your station token & API key used to authenticate API calls
 
 ```
 Add-BirdWeatherAPIKey [[-StationToken] <string>] [[-StationTokenSecureString] <securestring>]
- [[-ApiKey] <string>] [[-ApiKeySecureString] <securestring>] [-IsAdminToken]
+ [[-ApiKey] <string>] [[-ApiKeySecureString] <securestring>] [-IsAdminToken] [<CommonParameters>]
 ```
 
 ## ALIASES

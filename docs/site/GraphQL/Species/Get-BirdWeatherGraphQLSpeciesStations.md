@@ -24,7 +24,7 @@ List stations with species detection
 Get-BirdWeatherGraphQLSpeciesStations [-SpeciesId] <string> [-PeriodCount <int>]
  [-PeriodUnit <string>] [-PeriodFrom <datetime>] [-PeriodTo <datetime>] [-PeriodTimezone <string>]
  [-NorthEastLat <double>] [-NorthEastLon <double>] [-SouthWestLat <double>] [-SouthWestLon <double>]
- [-StationTypes <string[]>] [-Property <string[]>] [-Raw]
+ [-StationTypes <string[]>] [-Property <string[]>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,7 +22,7 @@ Fetch Stats
 
 ```
 Get-BirdWeatherRESTStationStats [[-Token] <string>] [[-Classification] <string[]>]
- [[-Mode] <string>] [[-Period] <string>] [[-Since] <datetime>] [-Raw]
+ [[-Mode] <string>] [[-Period] <string>] [[-Since] <datetime>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

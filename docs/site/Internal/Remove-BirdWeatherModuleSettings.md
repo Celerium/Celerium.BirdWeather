@@ -21,7 +21,7 @@ Removes the stored BirdWeather configuration folder
 
 ```
 Remove-BirdWeatherModuleSettings [[-BirdWeatherConfigPath] <string>] [-AndVariables] [-WhatIf]
- [-Confirm]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

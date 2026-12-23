@@ -21,7 +21,7 @@ Gets the query string or request body parameters from a public function
 
 ```
 Get-BirdWeatherRESTUriParameter [-BoundParameter] <hashtable> [[-Exclude] <string[]>]
- [[-Include] <string[]>] [[-NameMap] <hashtable>]
+ [[-Include] <string[]>] [[-NameMap] <hashtable>] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -23,7 +23,7 @@ Lookup multiple species by IDs
 ```
 Get-BirdWeatherGraphQLAllSpecies [[-After] <string>] [[-Before] <string>] [[-First] <int>]
  [[-Last] <int>] [-Ids] <string[]> [[-Property] <string[]>] [[-MaxResults] <int>] [-AllResults]
- [-Raw]
+ [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

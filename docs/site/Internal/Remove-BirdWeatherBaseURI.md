@@ -20,7 +20,7 @@ Removes the BirdWeather base URI global variable
 ### Destroy (Default)
 
 ```
-Remove-BirdWeatherBaseURI [-WhatIf] [-Confirm]
+Remove-BirdWeatherBaseURI [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

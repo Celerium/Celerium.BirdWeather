@@ -21,7 +21,7 @@ Sends a custom GraphQL query to the BirdWeather GraphQL API
 ### __AllParameterSets
 
 ```
-Get-BirdWeatherGraphQLQuery [-Query] <string> [-Variable <hashtable>] [-Raw]
+Get-BirdWeatherGraphQLQuery [-Query] <string> [-Variable <hashtable>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

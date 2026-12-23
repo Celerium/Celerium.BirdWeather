@@ -22,7 +22,7 @@ Get the sensors of a station
 
 ```
 Get-BirdWeatherGraphQLStationSensors [-StationId] <string> [-SensorType <string>]
- [-FieldName <string>] [-Property <string[]>] [-Raw]
+ [-FieldName <string>] [-Property <string[]>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

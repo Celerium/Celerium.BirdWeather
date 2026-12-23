@@ -24,6 +24,7 @@ Search for species by common or scientific name
 Get-BirdWeatherGraphQLSearchSpecies [[-After] <string>] [[-Before] <string>] [[-First] <int>]
  [[-Last] <int>] [[-Query] <string>] [[-SearchLocale] <string>] [[-Classifications] <string[]>]
  [[-Limit] <int>] [[-Property] <string[]>] [[-MaxResults] <int>] [-AllResults] [-Raw]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

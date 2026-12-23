@@ -24,7 +24,7 @@ Get the daily detection counts
 Get-BirdWeatherGraphQLDailyDetectionCounts [[-PeriodCount] <int>] [[-PeriodUnit] <string>]
  [[-PeriodFrom] <datetime>] [[-PeriodTo] <datetime>] [[-PeriodTimezone] <string>]
  [[-SpeciesIds] <string[]>] [[-StationIds] <string[]>] [[-StationTypes] <string[]>]
- [[-Property] <string[]>] [-Raw]
+ [[-Property] <string[]>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

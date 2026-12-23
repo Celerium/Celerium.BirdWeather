@@ -31,7 +31,7 @@ Get-BirdWeatherGraphQLStationDetections [-StationId] <string> [-After <string>] 
  [-TimeOfDayGte <int>] [-TimeOfDayLte <int>] [-NorthEastLat <double>] [-NorthEastLon <double>]
  [-SouthWestLat <double>] [-SouthWestLon <double>] [-Vote <int>] [-SortBy <string>]
  [-ValidSoundscape <bool>] [-OverrideStationFilters <bool>] [-Property <string[]>] [-AllResults]
- [-MaxResults <int>] [-Raw]
+ [-MaxResults <int>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

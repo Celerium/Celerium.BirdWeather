@@ -34,7 +34,7 @@ Get-BirdWeatherGraphQLDetections [[-After] <string>] [[-Before] <string>] [[-Fir
  [[-NorthEastLat] <double>] [[-NorthEastLon] <double>] [[-SouthWestLat] <double>]
  [[-SouthWestLon] <double>] [[-Vote] <int>] [[-SortBy] <string>] [[-ValidSoundscape] <bool>]
  [[-OverrideStationFilters] <bool>] [[-Eclipse] <bool>] [[-Property] <string[]>]
- [[-MaxResults] <int>] [-AllResults] [-Raw]
+ [[-MaxResults] <int>] [-AllResults] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

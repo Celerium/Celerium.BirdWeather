@@ -28,7 +28,7 @@ Get-BirdWeatherGraphQLStationTimeOfDayDetectionCounts [-StationId] <string> [-Pe
  [-ConfidenceLte <double>] [-ProbabilityGt <double>] [-ProbabilityLt <double>]
  [-ProbabilityGte <double>] [-ProbabilityLte <double>] [-TimeOfDayGte <int>] [-TimeOfDayLte <int>]
  [-NorthEastLat <double>] [-NorthEastLon <double>] [-SouthWestLat <double>] [-SouthWestLon <double>]
- [-Property <string[]>] [-Raw]
+ [-Property <string[]>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

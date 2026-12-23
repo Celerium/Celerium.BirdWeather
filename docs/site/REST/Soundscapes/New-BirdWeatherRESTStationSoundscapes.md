@@ -22,7 +22,7 @@ Upload Soundscape
 
 ```
 New-BirdWeatherRESTStationSoundscapes [[-Token] <string>] [-Path] <string> [-Timestamp] <datetime>
- [-Raw] [-WhatIf] [-Confirm]
+ [-Raw] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

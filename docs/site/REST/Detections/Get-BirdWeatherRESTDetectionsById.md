@@ -21,7 +21,7 @@ Detection Info
 ### __AllParameterSets
 
 ```
-Get-BirdWeatherRESTDetectionsById [-Id] <long> [-Raw]
+Get-BirdWeatherRESTDetectionsById [-Id] <long> [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

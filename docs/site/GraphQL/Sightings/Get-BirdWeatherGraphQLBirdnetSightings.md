@@ -26,7 +26,7 @@ Get-BirdWeatherGraphQLBirdnetSightings [[-After] <string>] [[-Before] <string>] 
  [[-PeriodFrom] <datetime>] [[-PeriodTo] <datetime>] [[-PeriodTimezone] <string>]
  [[-SpeciesId] <string>] [[-NorthEastLat] <double>] [[-NorthEastLon] <double>]
  [[-SouthWestLat] <double>] [[-SouthWestLon] <double>] [[-Property] <string[]>]
- [[-MaxResults] <int>] [-AllResults] [-Raw]
+ [[-MaxResults] <int>] [-AllResults] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

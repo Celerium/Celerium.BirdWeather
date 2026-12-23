@@ -24,13 +24,13 @@ List Detections / Detection Info
 Get-BirdWeatherRESTStationDetections [-Token <string>] [-Behavior <string[]>]
  [-Classification <string[]>] [-Cursor <long>] [-From <datetime>] [-Limit <long>] [-Locale <string>]
  [-Mode <string>] [-Query <string>] [-Shortlist <bool>] [-SpeciesId <long>] [-To <datetime>]
- [-AllResults] [-Raw]
+ [-AllResults] [-Raw] [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-BirdWeatherRESTStationDetections [-Id] <long> [-Token <string>] [-Raw]
+Get-BirdWeatherRESTStationDetections [-Id] <long> [-Token <string>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

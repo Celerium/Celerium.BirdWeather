@@ -22,13 +22,14 @@ Makes an API request to BirdWeather GraphQL
 ```
 Invoke-BirdWeatherGraphQLRequest -Path <string[]> -Selection <string> [-Variable <Object[]>]
  [-Connection] [-OperationType <string>] [-OperationName <string>] [-AllResults] [-MaxResults <int>]
- [-Raw]
+ [-Raw] [<CommonParameters>]
 ```
 
 ### Document
 
 ```
 Invoke-BirdWeatherGraphQLRequest -Query <string> [-QueryVariable <hashtable>] [-Raw]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

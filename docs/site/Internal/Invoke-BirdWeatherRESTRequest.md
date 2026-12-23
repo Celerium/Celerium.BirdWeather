@@ -23,7 +23,7 @@ Makes an API request to BirdWeather
 Invoke-BirdWeatherRESTRequest [[-Method] <string>] [-ResourceURI] <string>
  [[-UriFilter] <hashtable>] [[-MultiValueParameter] <string[]>] [[-Headers] <hashtable>]
  [[-Data] <Object>] [[-InFile] <string>] [[-ContentType] <string>] [[-Token] <string>]
- [[-Pagination] <string>] [[-ResultProperty] <string>] [-AllResults] [-Raw]
+ [[-Pagination] <string>] [[-ResultProperty] <string>] [-AllResults] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

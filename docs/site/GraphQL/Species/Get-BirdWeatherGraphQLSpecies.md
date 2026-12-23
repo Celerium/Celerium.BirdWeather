@@ -22,12 +22,14 @@ Fetch species by ID or exact scientific name
 
 ```
 Get-BirdWeatherGraphQLSpecies [-SpeciesId] <string> [-Property <string[]>] [-Raw]
+ [<CommonParameters>]
 ```
 
 ### ByScientificName
 
 ```
 Get-BirdWeatherGraphQLSpecies -ScientificName <string> [-Property <string[]>] [-Raw]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

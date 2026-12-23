@@ -22,7 +22,7 @@ Lookup Multiple Species
 
 ```
 New-BirdWeatherRESTSpeciesLookup [[-Species] <string[]>] [[-Fields] <string[]>] [-Raw] [-WhatIf]
- [-Confirm]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

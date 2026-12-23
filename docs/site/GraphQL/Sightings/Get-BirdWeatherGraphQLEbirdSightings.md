@@ -24,6 +24,7 @@ Get the ebird sightings
 Get-BirdWeatherGraphQLEbirdSightings [[-PeriodCount] <int>] [[-PeriodUnit] <string>]
  [[-PeriodFrom] <datetime>] [[-PeriodTo] <datetime>] [[-PeriodTimezone] <string>]
  [-SpeciesId] <string> [-CenterLat] <double> [-CenterLon] <double> [[-Property] <string[]>] [-Raw]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

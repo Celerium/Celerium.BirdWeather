@@ -21,6 +21,7 @@ Test the BirdWeather connection & credentials
 
 ```
 Test-BirdWeatherAPIKey [[-BaseURI] <string>] [[-Token] <string>] [[-Api] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

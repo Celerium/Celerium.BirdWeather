@@ -29,7 +29,7 @@ Get-BirdWeatherGraphQLTimeOfDayDetectionCounts [[-SpeciesId] <string>] [[-Statio
  [[-TimeOfDayLte] <int>] [[-NorthEastLat] <double>] [[-NorthEastLon] <double>]
  [[-SouthWestLat] <double>] [[-SouthWestLon] <double>] [[-PeriodCount] <int>]
  [[-PeriodUnit] <string>] [[-PeriodFrom] <datetime>] [[-PeriodTo] <datetime>]
- [[-PeriodTimezone] <string>] [[-Property] <string[]>] [-Raw]
+ [[-PeriodTimezone] <string>] [[-Property] <string[]>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -23,12 +23,14 @@ List Soundscapes / Soundscape Info
 ```
 Get-BirdWeatherRESTStationSoundscapes [-Token <string>] [-Cursor <long>] [-Detections <bool>]
  [-From <datetime>] [-Limit <long>] [-SpeciesId <long>] [-To <datetime>] [-AllResults] [-Raw]
+ [<CommonParameters>]
 ```
 
 ### ById
 
 ```
 Get-BirdWeatherRESTStationSoundscapes [-Id] <long> [-Token <string>] [-Detections <bool>] [-Raw]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

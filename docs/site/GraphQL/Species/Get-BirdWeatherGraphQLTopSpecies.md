@@ -26,7 +26,7 @@ Get-BirdWeatherGraphQLTopSpecies [[-Limit] <int>] [[-Offset] <int>] [[-PeriodCou
  [[-PeriodTimezone] <string>] [[-SpeciesId] <string>] [[-StationTypes] <string[]>]
  [[-StationIds] <string[]>] [[-Classifications] <string[]>] [[-RecordingModes] <string[]>]
  [[-NorthEastLat] <double>] [[-NorthEastLon] <double>] [[-SouthWestLat] <double>]
- [[-SouthWestLon] <double>] [[-Property] <string[]>] [-Raw]
+ [[-SouthWestLon] <double>] [[-Property] <string[]>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

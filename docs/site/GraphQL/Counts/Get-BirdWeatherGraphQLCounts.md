@@ -26,6 +26,7 @@ Get-BirdWeatherGraphQLCounts [[-PeriodCount] <int>] [[-PeriodUnit] <string>]
  [[-SpeciesId] <string>] [[-StationIds] <string[]>] [[-StationTypes] <string[]>]
  [[-Classifications] <string[]>] [[-NorthEastLat] <double>] [[-NorthEastLon] <double>]
  [[-SouthWestLat] <double>] [[-SouthWestLon] <double>] [[-Property] <string[]>] [-Raw]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

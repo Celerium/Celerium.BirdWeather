@@ -22,7 +22,7 @@ Most recent valid detection per station (one per station), newest first
 
 ```
 Get-BirdWeatherGraphQLSpeciesLatestDetections [-SpeciesId] <string> [-Limit <int>]
- [-Property <string[]>] [-Raw]
+ [-Property <string[]>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

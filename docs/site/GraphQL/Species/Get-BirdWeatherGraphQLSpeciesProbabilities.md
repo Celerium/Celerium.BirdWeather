@@ -23,7 +23,7 @@ Get the probabilities of a species
 ```
 Get-BirdWeatherGraphQLSpeciesProbabilities [-SpeciesId] <string> -Model <string>
  [-NorthEastLat <double>] [-NorthEastLon <double>] [-SouthWestLat <double>] [-SouthWestLon <double>]
- [-Property <string[]>] [-Raw]
+ [-Property <string[]>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

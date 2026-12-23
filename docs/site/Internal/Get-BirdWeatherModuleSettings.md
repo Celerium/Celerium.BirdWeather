@@ -21,7 +21,7 @@ Gets the saved BirdWeather configuration settings
 
 ```
 Get-BirdWeatherModuleSettings [[-BirdWeatherConfigPath] <string>]
- [[-BirdWeatherConfigFile] <string>] [-OpenConfigFile]
+ [[-BirdWeatherConfigFile] <string>] [-OpenConfigFile] [<CommonParameters>]
 ```
 
 ## ALIASES

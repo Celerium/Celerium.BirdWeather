@@ -21,6 +21,7 @@ Converts a list of property paths into a GraphQL selection set
 
 ```
 ConvertTo-BirdWeatherGraphQLSelection [[-Property] <string[]>] [-Default] <string[]>
+ [<CommonParameters>]
 ```
 
 ## ALIASES

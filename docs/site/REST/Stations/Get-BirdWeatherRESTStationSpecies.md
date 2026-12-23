@@ -24,7 +24,7 @@ Top Species
 Get-BirdWeatherRESTStationSpecies [[-Token] <string>] [[-Classification] <string[]>]
  [[-From] <datetime>] [[-Limit] <long>] [[-Locale] <string>] [[-Mode] <string>] [[-Order] <string>]
  [[-Page] <long>] [[-Period] <string>] [[-Query] <string>] [[-Since] <string>] [[-Sort] <string>]
- [[-SpeciesId] <long>] [[-To] <datetime>] [-AllResults] [-Raw]
+ [[-SpeciesId] <long>] [[-To] <datetime>] [-AllResults] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

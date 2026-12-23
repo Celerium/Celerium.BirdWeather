@@ -21,7 +21,7 @@ Imports the BirdWeather BaseURI, station token, API key, & JSON configuration in
 
 ```
 Import-BirdWeatherModuleSettings [[-BirdWeatherConfigPath] <string>]
- [[-BirdWeatherConfigFile] <string>]
+ [[-BirdWeatherConfigFile] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

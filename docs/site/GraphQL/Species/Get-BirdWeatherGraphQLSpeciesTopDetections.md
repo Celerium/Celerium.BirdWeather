@@ -23,7 +23,7 @@ List top detection for each station the species was detected at
 ```
 Get-BirdWeatherGraphQLSpeciesTopDetections [-SpeciesId] <string> [-After <string>]
  [-Before <string>] [-First <int>] [-Last <int>] [-HasSoundscape <bool>] [-Property <string[]>]
- [-AllResults] [-MaxResults <int>] [-Raw]
+ [-AllResults] [-MaxResults <int>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

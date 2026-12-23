@@ -24,7 +24,7 @@ Detection counts history
 Get-BirdWeatherGraphQLStationDetectionsHistory [-StationId] <string> [-After <string>]
  [-Before <string>] [-First <int>] [-Last <int>] [-PeriodCount <int>] [-PeriodUnit <string>]
  [-PeriodFrom <datetime>] [-PeriodTo <datetime>] [-PeriodTimezone <string>] [-Property <string[]>]
- [-AllResults] [-MaxResults <int>] [-Raw]
+ [-AllResults] [-MaxResults <int>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

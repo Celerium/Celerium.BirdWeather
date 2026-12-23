@@ -20,7 +20,7 @@ Converts a BirdWeather url to the base URI that the module uses
 ### __AllParameterSets
 
 ```
-ConvertTo-BirdWeatherBaseUri [-BaseURI] <string>
+ConvertTo-BirdWeatherBaseUri [-BaseURI] <string> [<CommonParameters>]
 ```
 
 ## ALIASES
